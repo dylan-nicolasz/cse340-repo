@@ -57,4 +57,30 @@ const getProjectsByCategoryId = async (categoryId) => {
     return result.rows;
 };
 
-export {getAllCategories, getCategoryById, getCategoriesByProjectId, getProjectsByCategoryId};
+const assignCategoryToProject = async (projectId, categoryId) => {
+    const query = `
+        INSERT INTO project_categories (project_id, category_id)
+        VALUES ($1, $2)
+    `
+    const queryParams = [projectId, categoryId];
+    await db.query(query,queryParams);
+}; 
+
+const updateCategoryAssignments = async (projectId, categoryIds) => {
+    console.log('PROJECT ID:', projectId);
+    console.log('CATEGORY IDS:', categoryIds);
+
+    const query = `
+        DELETE FROM project_categories 
+        WHERE project_id = $1;
+    `;
+
+    await db.query(query, [projectId]);
+
+    for (const categoryId of categoryIds) {
+        console.log('INSERTING:', { projectId, categoryId });
+        await assignCategoryToProject(projectId, categoryId);
+    }
+};
+
+export {getAllCategories, getCategoryById, getCategoriesByProjectId, getProjectsByCategoryId, updateCategoryAssignments};
