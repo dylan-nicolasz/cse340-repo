@@ -105,4 +105,26 @@ const createProject = async (title, description, location, start_date, organizat
     return result.rows[0].project_id;
 };
 
-export {getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, createProject};
+const updateProject = async (projectId, title, description, location, start_date, organizationId) => {
+  const query = `
+    UPDATE serviceProjects
+    SET title= $1, description= $2, location= $3, start_date= $4, organizations_id= $5
+    WHERE project_id= $6
+    RETURNING project_id;
+  `
+
+  const queryParams = [title, description, location, start_date, organizationId, projectId];
+  const result = await db.query(query,queryParams);
+
+  if (result.rows.length === 0) {
+    throw new Error('Organization not found');
+  }
+
+  if (process.env.ENABLE_SQL_LOGGING === 'true') {
+    console.log('Updated project with ID:', projectId);
+  }
+
+  return result.rows[0].project_id;
+}
+
+export {getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, createProject, updateProject};
