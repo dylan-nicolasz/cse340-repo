@@ -10,5 +10,7 @@
             <li><a href="/project/<%= project.project_id %>"><%= project.title %></a></li>
         <% }) %>
     </ul>
+
+    <p><a href="/edit-category/<%= categories.category_id %>">Edit category</a></p>
 </main>
 <%- include('partials/footer') %>

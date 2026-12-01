@@ -105,7 +105,7 @@ const createProject = async (title, description, location, start_date, organizat
     return result.rows[0].project_id;
 };
 
-const updateProject = async (projectId, title, description, location, start_date, organizationId) => {
+const updateProject = async (projectId, title, description, location, start_date, organizations_id) => {
   const query = `
     UPDATE serviceProjects
     SET title= $1, description= $2, location= $3, start_date= $4, organizations_id= $5
@@ -113,7 +113,7 @@ const updateProject = async (projectId, title, description, location, start_date
     RETURNING project_id;
   `
 
-  const queryParams = [title, description, location, start_date, organizationId, projectId];
+  const queryParams = [title, description, location, start_date, organizations_id, projectId];
   const result = await db.query(query,queryParams);
 
   if (result.rows.length === 0) {

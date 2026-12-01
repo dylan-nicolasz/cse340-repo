@@ -79,7 +79,6 @@ const processNewProjectForm = async (req, res) => {
     const {organizations_id, title, description, location, start_date} = req.body;
 
     try {
-        // Create the new project in the database
         const newProjectId = await createProject(title, description, location, start_date, organizations_id);
 
         req.flash('success', 'New service project created successfully!');
@@ -103,7 +102,7 @@ const showEditProjectForm = async (req, res) => {
 
 const processEditProjectForm = async (req, res) => {
     const projectId = req.params.id;
-    const {title, description, location, start_date, organizationId} = req.body;
+    const {title, description, location, start_date, organizations_id} = req.body;
 
     const results = validationResult(req);
     if (!results.isEmpty()) {
@@ -114,7 +113,7 @@ const processEditProjectForm = async (req, res) => {
         return res.redirect('/edit-project/' + req.params.id);
     }
 
-    await updateProject(projectId, title, description, location, start_date, organizationId);
+    await updateProject(projectId, title, description, location, start_date, organizations_id);
     req.flash('success', 'Project updated successfully!');
     res.redirect(`/project/${projectId}`);
 }
