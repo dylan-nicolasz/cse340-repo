@@ -10,7 +10,7 @@ const categoryValidation = [
     .notEmpty()
     .withMessage('Organization name is required')
     .isLength({ min: 3, max: 150 })
-    .withMessage('Organization name must be between 3 and 150 characters')
+    .withMessage('Category name must be between 3 and 150 characters')
 ];
 
 
@@ -29,6 +29,8 @@ const showCategoriesDetailsPage = async (req, res) => {
 
     const title = 'Category Details';
     res.render('category', { title, categories, projects });
+    console.log('CATEGORY:', categories);
+    console.log('PROJECTS:', projects);
 };
 
 const showAssignCategoriesForm = async (req, res) => {

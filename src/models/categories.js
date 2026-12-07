@@ -54,6 +54,7 @@ const getProjectsByCategoryId = async (categoryId) => {
 
     const queryParams = [categoryId];
     const result = await db.query(query, queryParams);
+
     return result.rows;
 };
 

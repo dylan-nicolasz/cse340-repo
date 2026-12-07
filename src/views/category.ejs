@@ -11,6 +11,8 @@
         <% }) %>
     </ul>
 
-    <p><a href="/edit-category/<%= categories.category_id %>">Edit category</a></p>
+    <% if (user && user.role_name === 'admin') { %>
+        <p><a href="/edit-category/<%= categories.category_id %>">Edit category</a></p>
+    <% } %>
 </main>
 <%- include('partials/footer') %>

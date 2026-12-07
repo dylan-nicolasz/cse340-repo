@@ -112,3 +112,41 @@ CREATE TABLE project_categories (
 	FOREIGN KEY (project_id) REFERENCES serviceProjects (project_id),
 	FOREIGN KEY (category_id) REFERENCES categories (category_id)
 );
+
+INSERT INTO project_categories (project_id, category_id)
+VALUES
+    (1, 2), (1, 3),
+    (2, 3), (2, 4),
+    (3, 1), (3, 3),
+    (4, 1), (4, 4),
+    (5, 3), (5, 4),
+    (6, 1), (6, 3),
+    (7, 1), (7, 2),
+    (8, 1), (8, 3),
+    (9, 4), (9, 3),
+    (10, 1), (10, 2),
+    (11, 3), (11, 4),
+    (12, 4), (12, 3),
+    (13, 1), (13, 3),
+    (14, 2), (14, 3),
+    (15, 3), (15, 4);
+
+CREATE TABLE roles(
+	role_id SERIAL PRIMARY KEY,
+	role_name VARCHAR(50) UNIQUE NOT NULL,
+	role_description TEXT 
+);
+
+INSERT INTO roles (role_name, role_description)
+VALUES 
+	('user', 'Standard user with basic access'),
+	('admin', 'Administrator with full system access');
+
+CREATE TABLE users (
+	user_id SERIAL PRIMARY KEY,
+	name VARCHAR(100) NOT NULL,
+	email VARCHAR(100) UNIQUE NOT NULL,
+	password_hash VARCHAR(255) NOT NULL,
+	role_id INTEGER REFERENCES roles (role_id),
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
