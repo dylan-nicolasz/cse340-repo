@@ -10,7 +10,7 @@ import { showProjectDetailsPage, showNewProjectForm, processNewProjectForm, proj
 import { showCategoriesDetailsPage } from './controllers/categories.js';
 import { showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationForm, processEditOrganizationForm } from './controllers/organizations.js';
 import { showAssignCategoriesForm, processAssignCategoriesForm, showNewCategoryForm, processNewCategoryForm, categoryValidation, showEditCategoryForm, processEditCategoryForm } from './controllers/categories.js';
-import { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout, requireLogin, showDashboard, requireRole } from './controllers/users.js';
+import { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout, requireLogin, showDashboard, requireRole, showAllUsers} from './controllers/users.js';
 
 const router = express.Router();
 
@@ -43,6 +43,7 @@ router.get ('/logout', processLogout);
 
 router.get ('/dashboard', requireLogin, showDashboard);
 
+router.get ('/all-users', requireRole('admin'), showAllUsers);
 
 // Route to handle new organization form submission
 router.post('/new-organization', requireRole('admin'), organizationValidation, processNewOrganizationForm);

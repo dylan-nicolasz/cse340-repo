@@ -5,6 +5,11 @@
 
     <p>Welcome <%= name %></p>
     <p>Username: <%= email %></p>
+    <p>Role: <%= role_name %></p>
+    
+    <% if (user && user.role_name === 'admin') { %>
+        <p><a href="/all-users">All Users</a></p>
+    <% } %>
 
 </main>
 

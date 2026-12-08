@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { createUser, authenticateUser } from '../models/users.js';
+import { createUser, authenticateUser, allUsers } from '../models/users.js';
 
 
 const showUserRegistrationForm = async (req, res) => {
@@ -57,13 +57,16 @@ const processLoginForm = async (req, res) => {
     } 
 }
 
-const processLogout = async (req, res) => {
-    if (req.session.user) {
-        delete req.session.user;
-    }
+const processLogout = (req, res) => {
+    req.session.destroy((error) => {
+        if (error) {
+            console.error('Logout error:', error);
+            return res.redirect('/dashboard');
+        }
 
-    req.flash('success', 'Logout successful!');
-    res.redirect('/login');
+        res.clearCookie('connect.sid');
+        res.redirect('/login');
+    });
 };
 
 const requireLogin = async (req, res, next) => {
@@ -75,12 +78,13 @@ const requireLogin = async (req, res, next) => {
 };
 
 const showDashboard = (req, res) => {
-    const {name, email} = req.session.user;
+    const {name, email, role_name} = req.session.user;
 
     res.render ('dashboard', {
         title:'Dashboard',
         name,
-        email
+        email,
+        role_name
     });
 }
 
@@ -92,11 +96,18 @@ const requireRole = (role) => {
         } 
         if  (req.session.user.role_name !== role){
             req.flash ('error', "You don't have the permission to access this page");
-            return res.redirect('/');
+            return res.redirect('/dashboard');
         }
 
         next ();
     }
+}
+
+const showAllUsers = async (req, res) => {
+    const users = await allUsers();
+
+    const title = "All registered users";
+    res.render ('all-users', {users, title});
 }
 
 export { showUserRegistrationForm, 
@@ -106,5 +117,6 @@ export { showUserRegistrationForm,
     processLogout,
     requireLogin, 
     showDashboard,
-    requireRole
+    requireRole,
+    showAllUsers
 };
