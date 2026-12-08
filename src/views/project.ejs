@@ -14,13 +14,27 @@
             <li><a href="/category/<%= category.category_id %>"><%= category.category_name %></a></li>
         <% }); %>
     </ul>   
-    
-    <% if (user && user.role_name === 'admin') { %>
+
+    <% if (role_name === 'admin') { %>
         <a href="/assign-categories/<%= projectDetails.project_id %>">
         Edit Categories
         </a>
     <% } %>
+    
+    <% if (isLoggedIn) { %>
+        <% if (isVolunteer) { %>
+            <p>You are already volunteering for this project!</p>
 
+            <form action="/project/<%= projectDetails.project_id %>/leave" method="POST">
+                <button type="submit">Remove myself</button>
+            </form>
+
+        <% } else { %>
+            <form action="/project/<%= projectDetails.project_id %>/join" method="POST">
+                <button type="submit">Volunteer for this project</button>
+            </form>
+        <% } %>
+    <% } %>
 
     <% if (user && user.role_name === 'admin') { %>
         <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit project</a></p>

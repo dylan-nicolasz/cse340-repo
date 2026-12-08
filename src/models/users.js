@@ -75,4 +75,6 @@ const allUsers = async () => {
     return result.rows;
 }
 
+
+
 export { createUser, authenticateUser, allUsers };

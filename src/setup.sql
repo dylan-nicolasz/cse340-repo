@@ -150,3 +150,25 @@ CREATE TABLE users (
 	role_id INTEGER REFERENCES roles (role_id),
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+INSERT INTO users (name, email, password_hash, role_id)
+VALUES
+	('John Wick', 'johnw@gmail.com', 'placeholder_hash', 2);
+
+SELECT u.user_id, u.name, u.email, r.role_name, r.role_description
+FROM users u
+JOIN roles r ON u.role_id = r.role_id;
+
+DELETE FROM users WHERE email = 'johnw@gmail.com';
+SELECT * FROM users;
+
+UPDATE users SET role_id = (SELECT role_id FROM roles WHERE role_name = 'admin') WHERE email = 'admin@example.com';
+
+
+CREATE TABLE volunteers (
+	project_id INTEGER NOT NULL,
+	user_id INTEGER NOT NULL,
+	PRIMARY KEY (project_id, user_id),
+	FOREIGN KEY (project_id) REFERENCES serviceProjects (project_id),
+	FOREIGN KEY (user_id) REFERENCES users (user_id)
+);
